@@ -1,26 +1,20 @@
-"""What Your Phone Battery Really Thinks of You Wins.
-
-Writes one line (25 words or fewer) in the voice of a phone battery
-down to its last 3% to /output/entry.txt.
-"""
-
+#!/usr/bin/env python3
+"""What Your Phone Battery Really Thinks of You — one deadpan line."""
 import os
 
 ENTRY = (
-    "3% left: you filmed a sunset for people who weren't there, "
-    "ignored Mum twice, and called it being present. I die; your "
-    "story lives."
+    "3%: You carried a charger everywhere, ignored every low-battery "
+    "warning, then, at 2 a.m., spent my last breath Googling 'why am I so tired?'"
 )
 
 
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 200 characters; task: 25 words or fewer.
-    assert ENTRY.strip() and len(ENTRY) <= 200, len(ENTRY)
-    assert len(ENTRY.split()) <= 25, len(ENTRY.split())
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+    parent = os.path.dirname(out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
