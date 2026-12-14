@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""What Your Phone Battery Really Thinks of You — one deadpan line."""
+"""What Your Phone Battery Really Thinks of You — one deadpan line.
+
+The battery is the only witness to the whole week, so the line lets one
+specific, recognisable detail carry the verdict instead of stacking
+complaints. Nineteen words, well inside the 25-word brief and the
+200-character gate.
+"""
 import os
 
 ENTRY = (
-    "3%: You carried a charger everywhere, ignored every low-battery "
-    "warning, then, at 2 a.m., spent my last breath Googling 'why am I so tired?'"
+    "3% left. Six hours of true-crime podcasts, not one call to your "
+    "sister. Mystery solved: the culprit was you."
 )
 
 
